@@ -15,7 +15,9 @@ export function PoolHeader({
   tab,
   status,
   query = "",
+  failed = false,
 }: {
+  failed?: boolean;
   address: string;
   payload: BacktestPayload | null;
   days: Period;
@@ -40,10 +42,10 @@ export function PoolHeader({
               <path d="M9 2.5 4.5 7 9 11.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
             </svg>
           </Link>
-          {card ? <TokenPair x={card.symbolX} y={card.symbolY} logoX={card.logoX} logoY={card.logoY} size="lg" /> : <div className="skeleton size-[30px] rounded-full" />}
+          {card ? <TokenPair x={card.symbolX} y={card.symbolY} logoX={card.logoX} logoY={card.logoY} size="lg" /> : failed ? null : <div className="skeleton size-[30px] rounded-full" />}
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display text-[24px] font-semibold leading-none">{card?.name ?? "Loading pool…"}</h1>
+              <h1 className="font-display text-[24px] font-semibold leading-none">{card?.name ?? (failed ? "Pool unavailable" : "Loading pool…")}</h1>
               {card ? <Badge>Bin step {card.binStep}</Badge> : null}
               {card ? <Badge>{card.baseFeePct}% base fee</Badge> : null}
               {demo ? <Badge tone="warning">Demo snapshot {payload?.meta.snapshotAt?.slice(0, 10)}</Badge> : payload ? <Badge tone="accent">Live</Badge> : null}

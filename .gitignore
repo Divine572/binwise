@@ -16,3 +16,4 @@ coverage/
 binwise-spec.md
 coingecko-instructions.md
 docs/research/
+.astro/

@@ -29,6 +29,9 @@ function strategyFrom(sp: URLSearchParams): Strategy {
  * Survivorship-free cohort run, streamed as NDJSON: stage messages, the fixed cohort (chosen by
  * creation date, dead pools included), one row per pool replay, then the summary.
  */
+/** First loads page through minute history; give serverless hosts room (Vercel caps by plan). */
+export const maxDuration = 300;
+
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
   const quote = (sp.get("quote") ?? "").trim();

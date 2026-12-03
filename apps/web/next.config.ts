@@ -9,6 +9,12 @@ if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Files read from disk at runtime: the offline fixture snapshot and the saved calibration runs.
+  // Serverless bundles (Vercel) only contain traced files, so list them explicitly.
+  outputFileTracingRoot: resolve(__dirname, "../.."),
+  outputFileTracingIncludes: {
+    "/*": ["./data/**/*", "../../packages/data/fixtures/**/*"],
+  },
   // Workspace packages ship TypeScript source.
   transpilePackages: ["@binwise/engine", "@binwise/data"],
   turbopack: {

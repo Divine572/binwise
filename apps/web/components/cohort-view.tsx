@@ -119,6 +119,7 @@ export function CohortView({ params }: { params: Promise<{ address: string }> })
       <PoolHeader
         address={address}
         payload={payload}
+        failed={Boolean(loadError)}
         days="7"
         setDays={() => {}}
         tab="cohort"

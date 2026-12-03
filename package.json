@@ -5,7 +5,7 @@
   "scripts": {
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "dev": "pnpm --filter web dev",
+    "dev": "pnpm --parallel --filter web --filter docs dev",
     "build": "pnpm -r build",
     "backtest": "tsx --env-file-if-exists=.env scripts/backtest.ts",
     "snapshot-fixtures": "tsx --env-file-if-exists=.env scripts/snapshot-fixtures.ts",
@@ -13,7 +13,10 @@
     "pool-fee-check": "tsx --env-file-if-exists=.env scripts/pool-fee-check.ts",
     "open-test": "tsx scripts/devnet-open-test.ts",
     "find-lp-wallets": "node scripts/find-lp-wallets.mjs",
-    "devnet-pools": "tsx scripts/devnet-scan.ts"
+    "devnet-pools": "tsx scripts/devnet-scan.ts",
+    "dev:app": "pnpm --filter web dev",
+    "docs": "pnpm --filter docs dev",
+    "docs:build": "pnpm --filter docs build"
   },
   "engines": {
     "node": ">=20"
@@ -31,5 +34,6 @@
     "@binwise/data": "workspace:*",
     "@binwise/engine": "workspace:*"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.14.0"
 }

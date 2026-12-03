@@ -43,7 +43,7 @@ Requirements: Node 20+ and pnpm 10.
 ```bash
 pnpm install
 cp .env.example .env      # add COINGECKO_API_KEY for live data (optional, see below)
-pnpm dev                  # http://localhost:3000
+pnpm dev                  # app on http://localhost:3000, user guide on http://localhost:4321
 pnpm test                 # engine and data test suites
 pnpm typecheck
 ```
@@ -73,6 +73,23 @@ pnpm typecheck
 | `pnpm open-test [--mainnet] [pool]` | End-to-end check of the open-position builder, as described below. |
 | `pnpm snapshot-fixtures` | Rebuilds the offline fixture snapshot. |
 | `pnpm devnet-pools` | Finds devnet DLMM pools of wrapped SOL against Circle's devnet USDC. |
+
+## User guide
+
+A full user guide lives in [`apps/docs`](apps/docs), built with [Starlight](https://starlight.astro.build) (Astro's open-source docs framework). It covers every page, control, figure and chart, plus every empty, loading and error state, with screenshots. `pnpm dev` serves it at http://localhost:4321, `pnpm docs` runs it on its own, and the app's **Docs** link points to it (`NEXT_PUBLIC_DOCS_URL`).
+
+## Deploy to Vercel
+
+The app and the docs deploy as two Vercel projects from this one repository.
+
+1. **App.** Import the repo on Vercel and set **Root Directory** to `apps/web`; Vercel detects Next.js and the pnpm workspace. Add these environment variables:
+   - `COINGECKO_API_KEY`: leave it out to deploy the offline demo.
+   - `ENABLE_EXPERIMENTAL_COREPACK=1`: makes Vercel use the pnpm version pinned in `package.json`.
+   - Optional: `SOLANA_RPC_URL_MAINNET` (recommended, since public mainnet RPC is rate-limited).
+2. **Docs.** Import the same repo again as a second project with **Root Directory** `apps/docs`; Vercel detects Astro. Set `PUBLIC_APP_URL` to the app's URL and `DOCS_SITE` to the docs URL, plus `ENABLE_EXPERIMENTAL_COREPACK=1`.
+3. **Link them.** In the app project, set `NEXT_PUBLIC_DOCS_URL` to the docs URL and redeploy.
+
+On Vercel the data cache lives in `/tmp` (the rest of the filesystem is read-only), and the fixture snapshot and saved calibration runs are bundled with the functions. The slow routes (backtest, calibration, survivorship) allow up to 300 seconds; a cold instance re-downloads history, so first loads there take longer than locally.
 
 ## How Coingecko API is used
 

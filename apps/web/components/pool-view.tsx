@@ -38,6 +38,7 @@ export function PoolView({ params }: { params: Promise<{ address: string }> }) {
       <PoolHeader
         address={address}
         payload={payload}
+        failed={Boolean(loadError)}
         days={days}
         setDays={setDays}
         tab="backtest"

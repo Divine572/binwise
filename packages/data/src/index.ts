@@ -37,10 +37,10 @@ function findFixtureDir(): string {
 /**
  * Clients configured from the environment:
  *   COINGECKO_API_KEY  (optional; without it only cached/fixture data is available)
- *   BINWISE_CACHE_DIR  (default: <repo>/.cache)
+ *   BINWISE_CACHE_DIR  (default: <repo>/.cache; /tmp/binwise-cache on Vercel, whose filesystem is read-only)
  */
 export function createClients(env: Record<string, string | undefined> = process.env) {
-  const cacheDir = env.BINWISE_CACHE_DIR ?? join(FIXTURE_CACHE_DIR, "..", "..", "..", "..", ".cache"); // <repo>/.cache
+  const cacheDir = env.BINWISE_CACHE_DIR ?? (env.VERCEL ? "/tmp/binwise-cache" : join(FIXTURE_CACHE_DIR, "..", "..", "..", "..", ".cache")); // <repo>/.cache
   // Fixtures never expire, so only fall back to them when there is no key to fetch fresh data with.
   const offline = !env.COINGECKO_API_KEY;
   const cache = new FileCache(cacheDir, offline && cacheDir !== FIXTURE_CACHE_DIR ? [FIXTURE_CACHE_DIR] : []);

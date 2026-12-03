@@ -1,0 +1,40 @@
+/* Binwise graphite palette, matched to the app. */
+:root {
+  --sl-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sl-color-accent-low: #10243a;
+  --sl-color-accent: #338ced;
+  --sl-color-accent-high: #a9cdf8;
+  --sl-color-white: #eceef1;
+  --sl-color-gray-1: #d6dae0;
+  --sl-color-gray-2: #a0a7b1;
+  --sl-color-gray-3: #78808b;
+  --sl-color-gray-4: #4a525c;
+  --sl-color-gray-5: #22272e;
+  --sl-color-gray-6: #121519;
+  --sl-color-black: #0c0e11;
+  --sl-border-radius: 4px;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dcebfc;
+  --sl-color-accent: #1f6fcb;
+  --sl-color-accent-high: #0f3f78;
+  --sl-color-white: #0c0e11;
+  --sl-color-gray-1: #171b20;
+  --sl-color-gray-2: #3a414a;
+  --sl-color-gray-3: #5d6570;
+  --sl-color-gray-4: #9aa1ab;
+  --sl-color-gray-5: #dde1e6;
+  --sl-color-gray-6: #f1f3f5;
+  --sl-color-gray-7: #f8f9fa;
+  --sl-color-black: #ffffff;
+}
+.sl-markdown-content img {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 6px;
+}
+.sl-markdown-content table {
+  font-size: 0.9rem;
+}
+.sl-markdown-content h2 {
+  letter-spacing: -0.01em;
+}

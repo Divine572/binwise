@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { loadBacktestInput, readFixtureManifest } from "@binwise/data";
+import { HttpError, loadBacktestInput, readFixtureManifest } from "@binwise/data";
 import { errorMessage, getClients, toCard, withLogos } from "@/lib/server";
 import type { BacktestPayload, CandleRow } from "@/lib/types";
 
@@ -10,8 +10,12 @@ const DAY = 86400;
  * config and Meteora's real daily fee rates. The browser runs the simulation itself.
  * Without an API key only the committed fixture pools are available, over their fixed ranges.
  */
+/** First loads page through minute history; give serverless hosts room (Vercel caps by plan). */
+export const maxDuration = 300;
+
 export async function GET(req: NextRequest) {
   const address = req.nextUrl.searchParams.get("address") ?? "";
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)) return Response.json({ error: "That doesn't look like a Solana address." }, { status: 400 });
   const days = Math.min(30, Math.max(1, Number(req.nextUrl.searchParams.get("days") ?? 7) || 7));
   const { coingecko, meteora, offline } = getClients();
 
@@ -64,6 +68,15 @@ export async function GET(req: NextRequest) {
     };
     return Response.json(payload);
   } catch (e) {
+    if (e instanceof HttpError && e.status === 404) {
+      return Response.json(
+        { error: "This address isn't a Meteora DLMM pool that Meteora and Coingecko both know. Check that you pasted a pool address, not a token mint or a wallet." },
+        { status: 404 },
+      );
+    }
+    if (e instanceof HttpError && e.status === 429) {
+      return Response.json({ error: "The data provider is rate-limiting requests right now. Wait a minute and reload." }, { status: 503 });
+    }
     return Response.json({ error: errorMessage(e) }, { status: 502 });
   }
 }

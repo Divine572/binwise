@@ -14,6 +14,7 @@ export function PoolSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [searched, setSearched] = useState("");
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -31,6 +32,7 @@ export function PoolSearch({ autoFocus = false }: { autoFocus?: boolean }) {
         const j = await r.json();
         if (j.error) throw new Error(j.error);
         setResults(j.pools);
+        setSearched(query);
         setError(null);
         setActive(0);
       } catch (e) {
@@ -86,6 +88,11 @@ export function PoolSearch({ autoFocus = false }: { autoFocus?: boolean }) {
         />
         {loading ? <span className="size-3.5 animate-spin rounded-full border-2 border-ink-3 border-t-transparent" aria-label="Searching" /> : null}
       </div>
+      {open && !loading && !error && results.length === 0 && searched && searched === q.trim() ? (
+        <div className="absolute inset-x-0 top-[calc(100%+6px)] z-30 rounded-sm border border-line-strong bg-surface-1 px-4 py-3 text-[13px] text-ink-2 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+          No Meteora DLMM pools match &ldquo;{searched}&rdquo;. Try a token symbol, a pair such as SOL-USDC, or paste a pool address.
+        </div>
+      ) : null}
       {open && (results.length > 0 || error) ? (
         <div className="absolute inset-x-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-sm border border-line-strong bg-surface-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)]" role="listbox" id="pool-search-results">
           {error ? <div className="px-4 py-3 text-[13px] text-loss">{error}</div> : null}

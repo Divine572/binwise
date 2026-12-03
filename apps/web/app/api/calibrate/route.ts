@@ -8,6 +8,9 @@ const ADDRESS = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
  * Calibration report for one wallet, streamed as NDJSON: stage messages, the episode count, one line
  * per pool as its replays finish, then the full report. Needs a Coingecko key (minute history).
  */
+/** First loads page through minute history; give serverless hosts room (Vercel caps by plan). */
+export const maxDuration = 300;
+
 export async function GET(req: NextRequest) {
   const wallet = (req.nextUrl.searchParams.get("wallet") ?? "").trim();
   const days = Math.min(30, Math.max(3, Number(req.nextUrl.searchParams.get("days") ?? 14) || 14));
