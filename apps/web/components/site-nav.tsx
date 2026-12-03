@@ -3,9 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-/** The user guide is a separate static site (apps/docs). */
-export const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL ?? "http://localhost:4321";
-
 export const NAV: { href: string; label: string; match: (p: string) => boolean; soon?: boolean }[] = [
   { href: "/", label: "Pools", match: (p: string) => p === "/" || p.startsWith("/pool") },
   { href: "/calibrate", label: "Calibration", match: (p: string) => p.startsWith("/calibrate") },
@@ -13,7 +10,7 @@ export const NAV: { href: string; label: string; match: (p: string) => boolean; 
 ];
 
 /** Static nav, used as the Suspense fallback and on prerender. */
-export function NavLinks({ path }: { path?: string }) {
+export function NavLinks({ path, docsUrl }: { path?: string; docsUrl: string }) {
   return (
     <nav className="flex h-full items-stretch text-[14px]" aria-label="Main">
       {NAV.map((n) =>
@@ -35,13 +32,13 @@ export function NavLinks({ path }: { path?: string }) {
           </Link>
         ),
       )}
-      <a href={DOCS_URL} target="_blank" rel="noreferrer" className="flex items-center border-b-2 border-transparent px-3 text-ink-2 transition-colors hover:text-ink">
+      <a href={docsUrl} target="_blank" rel="noreferrer" className="flex items-center border-b-2 border-transparent px-3 text-ink-2 transition-colors hover:text-ink">
         Docs ↗
       </a>
     </nav>
   );
 }
 
-export function ActiveNav() {
-  return <NavLinks path={usePathname()} />;
+export function ActiveNav({ docsUrl }: { docsUrl: string }) {
+  return <NavLinks path={usePathname()} docsUrl={docsUrl} />;
 }
