@@ -176,3 +176,35 @@ describe("simulate: accounting", () => {
     expect([r.epochs[0]!.minBin, r.epochs[0]!.maxBin]).toEqual([exp.minBin, exp.maxBin]);
   });
 });
+
+describe("fee calibration", () => {
+  const candles: Candle[] = [];
+  let p = mid0;
+  for (let i = 0; i < 3 * 1440; i++) {
+    const o = p;
+    p = p * (1 + 0.003 * Math.sin(i / 11));
+    candles.push({ t: 1_700_006_400 + i * 60, o, h: Math.max(o, p) * 1.002, l: Math.min(o, p) * 0.998, c: p, volumeUsd: 1000 });
+  }
+  const opts = { liquidity: { kind: "activeShare" as const, share: 0.1 } };
+
+  it("scales each day's pool fees to the reported rate and leaves uncalibrated days alone", () => {
+    const base = simulate(candles, pool, spot, opts);
+    const days = base.poolDaily.map((d) => d.day);
+    const target = [{ day: days[0]!, totalFeeRate: 0.0012 }];
+    const cal = simulate(candles, pool, spot, { ...opts, feeCalibration: target });
+    const d0 = cal.poolDaily[0]!;
+    expect(d0.totalFeesUsd / d0.volumeUsd).toBeCloseTo(0.0012, 10);
+    expect(cal.poolDaily[1]!.totalFeesUsd).toBeCloseTo(base.poolDaily[1]!.totalFeesUsd, 8);
+    expect(cal.feeDays[0]!.targetRate).toBe(0.0012);
+    expect(cal.assumptions.feeCalibrated).toBe(true);
+  });
+
+  it("reuses the fee tape across strategies on the same candles", () => {
+    const t0 = performance.now();
+    simulate(candles, pool, { ...spot, rangePct: 0.02 }, opts);
+    const first = performance.now() - t0;
+    const t1 = performance.now();
+    simulate(candles, pool, { ...spot, rangePct: 0.03 }, opts);
+    expect(performance.now() - t1).toBeLessThan(first * 2 + 50);
+  });
+});

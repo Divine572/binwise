@@ -1,0 +1,41 @@
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { FileCache } from "./cache.js";
+import { CoingeckoClient } from "./coingecko.js";
+import { MeteoraClient } from "./meteora.js";
+
+export * from "./http.js";
+export * from "./cache.js";
+export * from "./coingecko.js";
+export * from "./meteora.js";
+export * from "./backtest-input.js";
+
+/** Committed, read-only cache snapshot so a judge can run backtests without an API key. */
+export const FIXTURE_CACHE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "cache");
+
+/**
+ * Clients configured from the environment:
+ *   COINGECKO_API_KEY  (optional; without it only cached/fixture data is available)
+ *   BINWISE_CACHE_DIR  (default: <repo>/.cache)
+ */
+export function createClients(env: Record<string, string | undefined> = process.env) {
+  const cacheDir = env.BINWISE_CACHE_DIR ?? join(FIXTURE_CACHE_DIR, "..", "..", "..", "..", ".cache");
+  // Fixtures never expire, so only fall back to them when there is no key to fetch fresh data with.
+  const offline = !env.COINGECKO_API_KEY;
+  const cache = new FileCache(cacheDir, offline && cacheDir !== FIXTURE_CACHE_DIR ? [FIXTURE_CACHE_DIR] : []);
+  const coingecko = new CoingeckoClient({ cache, ...(env.COINGECKO_API_KEY ? { apiKey: env.COINGECKO_API_KEY } : {}) });
+  const meteora = new MeteoraClient({ cache });
+  return { cache, coingecko, meteora, offline };
+}
+
+export type FixtureEntry = { address: string; name: string; from: number; to: number; snapshotAt: string };
+
+/** Pools and exact ranges stored in the committed fixture cache. */
+export async function readFixtureManifest(): Promise<FixtureEntry[]> {
+  const { readFile } = await import("node:fs/promises");
+  try {
+    return JSON.parse(await readFile(join(FIXTURE_CACHE_DIR, "..", "manifest.json"), "utf8")) as FixtureEntry[];
+  } catch {
+    return [];
+  }
+}

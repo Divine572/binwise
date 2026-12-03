@@ -1,3 +1,4 @@
+import type { DailyFeeTarget } from "./feeTape.js";
 import type { FeeParams } from "./fees.js";
 import type { PathAssumption } from "./path.js";
 import type { Shape } from "./shapes.js";
@@ -51,6 +52,8 @@ export type SimOptions = {
   candleSeconds?: number;
   /** Max points kept in the equity series and price path (downsampled). Default 1500. */
   maxSeriesPoints?: number;
+  /** Real daily fee rates to calibrate the fee level to (see feeTape.ts). */
+  feeCalibration?: DailyFeeTarget[];
 };
 
 export type SeriesPoint = {
@@ -74,6 +77,9 @@ export type Epoch = {
   /** Position liquidity per bin at deployment, in USD. */
   bins: { binId: number; liquidityUsd: number }[];
 };
+
+/** Simulated pool-wide totals for one UTC day (all LPs). */
+export type PoolDay = { day: number; volumeUsd: number; totalFeesUsd: number; lpFeesUsd: number };
 
 export type PnlBreakdown = {
   netUsd: number;
@@ -100,6 +106,7 @@ export type SimResult = {
   poolLpFeesUsd: number;
   poolVolumeUsd: number;
   avgFeeRatePct: number;
+  poolDaily: PoolDay[];
   startTime: number;
   endTime: number;
   candles: number;
@@ -113,6 +120,9 @@ export type SimResult = {
     candleSeconds: number;
     rebalanceCostBps: number;
     txCostUsd: number;
+    feeCalibrated: boolean;
   };
+  /** Per UTC day: mechanistic fee rate, the reported target (if calibrated) and the scale applied. */
+  feeDays: { day: number; modelRate: number; targetRate: number | null; scale: number }[];
   warnings: string[];
 };

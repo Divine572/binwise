@@ -1,17 +1,11 @@
 import { binIdFromPrice, binPrice, fractionWithinBin, rangeToBins } from "./dlmm.js";
-import {
-  FEE_PRECISION,
-  newVolatilityState,
-  totalFeeRate,
-  updateReferences,
-  updateVolatilityAccumulator,
-} from "./fees.js";
-import { binPath, waypointOrder } from "./path.js";
+import { buildFeeTape } from "./feeTape.js";
 import { shapeWeights } from "./shapes.js";
 import type {
   Candle,
   Epoch,
   PathPoint,
+  PoolDay,
   PoolConfig,
   SeriesPoint,
   SimOptions,
@@ -116,7 +110,6 @@ export function simulate(candles: readonly Candle[], pool: PoolConfig, strategy:
   }
 
   // ---- state ----
-  const vol = newVolatilityState(activeBin, first.t - fee.decayPeriod);
   let feesX = 0;
   let feesY = 0;
   let feesUsdAtEarn = 0;
@@ -147,41 +140,46 @@ export function simulate(candles: readonly Candle[], pool: PoolConfig, strategy:
   };
   openEpoch(first.t, q0);
 
+  const poolDaily = new Map<number, PoolDay>();
   const rawSeries: SeriesPoint[] = [];
   const rawPath: PathPoint[] = [];
 
+  const tape = buildFeeTape(candles, pool, pathAssumption, candleSec, opts.feeCalibration);
+
   for (let ci = 0; ci < candles.length; ci++) {
     const k = candles[ci]!;
-    if (!(k.o > 0 && k.h > 0 && k.l > 0 && k.c > 0)) {
+    if (!tape.valid[ci]) {
       warnings.push(`Skipped candle at ${k.t} with a non-positive price.`);
       continue;
     }
     const q = k.quoteUsd ?? 1;
-    const wps = waypointOrder(k.o, k.h, k.l, k.c, pathAssumption).map(toBin);
-    const visits = binPath(wps);
-    const n = visits.length;
-    const volY = Math.max(0, k.volumeUsd) / q;
-    const volPerVisit = volY / n;
+    const volPerVisit = tape.volPerVisitY[ci]!;
     poolVolumeUsd += Math.max(0, k.volumeUsd);
 
-    for (let i = 0; i < n; i++) {
-      const v = visits[i]!;
-      const ts = k.t + (candleSec * i) / n;
-      updateReferences(vol, fee, v.binId, ts);
-      updateVolatilityAccumulator(vol, fee, v.binId);
-      vol.lastUpdateTimestamp = ts;
-      const rate = totalFeeRate(fee, vol.volatilityAccumulator) / FEE_PRECISION;
+    const dayKey = Math.floor(k.t / 86400) * 86400;
+    let day = poolDaily.get(dayKey);
+    if (!day) poolDaily.set(dayKey, (day = { day: dayKey, volumeUsd: 0, totalFeesUsd: 0, lpFeesUsd: 0 }));
+    day.volumeUsd += Math.max(0, k.volumeUsd);
+
+    const s0 = tape.start[ci]!;
+    const s1 = tape.start[ci + 1]!;
+    for (let j = s0; j < s1; j++) {
+      const binId = tape.binIds[j]!;
+      const rate = tape.rates[j]!;
       const lpFeeY = volPerVisit * rate * lpShare;
       poolLpFeesUsd += lpFeeY * q;
       poolFeeWeighted += volPerVisit * rate * q;
+      day.totalFeesUsd += volPerVisit * rate * q;
+      day.lpFeesUsd += lpFeeY * q;
 
-      const idx = v.binId - pos.minBin;
+      const idx = binId - pos.minBin;
       const mine = idx >= 0 && idx < pos.liq.length ? pos.liq[idx]! : 0;
       if (mine <= 0 || lpFeeY <= 0) continue;
       const myFeeY = (lpFeeY * mine) / (mine + otherLiqY);
       // Fees are charged on the input token: moving up = buyers pay Y, moving down = sellers pay X.
-      const dir = v.dir !== 0 ? v.dir : n > 1 ? visits[1]!.dir : 0;
-      const pb = priceOf(ctx, v.binId);
+      const d0 = tape.dirs[j]!;
+      const dir = d0 !== 0 ? d0 : s1 - s0 > 1 ? tape.dirs[s0 + 1]! : 0;
+      const pb = priceOf(ctx, binId);
       if (dir > 0) feesY += myFeeY;
       else if (dir < 0) feesX += myFeeY / pb;
       else {
@@ -248,7 +246,7 @@ export function simulate(candles: readonly Candle[], pool: PoolConfig, strategy:
     if (dd > maxDdUsd) maxDdUsd = dd;
     if (peak > 0 && dd / peak > maxDdPct) maxDdPct = dd / peak;
     rawSeries.push({ t: closeT, positionUsd, feesUsd, equityUsd: equity, hodlUsd, quoteOnlyUsd, price });
-    rawPath.push({ t: k.t, lowBin: Math.min(...wps), highBin: Math.max(...wps), closeBin: activeBin });
+    rawPath.push({ t: k.t, lowBin: tape.lowBin[ci]!, highBin: tape.highBin[ci]!, closeBin: activeBin });
   }
 
   const lastCandle = candles[candles.length - 1]!;
@@ -282,6 +280,7 @@ export function simulate(candles: readonly Candle[], pool: PoolConfig, strategy:
     poolLpFeesUsd,
     poolVolumeUsd,
     avgFeeRatePct: poolVolumeUsd > 0 ? (poolFeeWeighted / poolVolumeUsd) * 100 : 0,
+    poolDaily: [...poolDaily.values()].sort((a, b) => a.day - b.day),
     startTime: first.t,
     endTime: endT,
     candles: candles.length,
@@ -295,7 +294,9 @@ export function simulate(candles: readonly Candle[], pool: PoolConfig, strategy:
       candleSeconds: candleSec,
       rebalanceCostBps: strategy.rebalanceCostBps,
       txCostUsd: strategy.txCostUsd,
+      feeCalibrated: Boolean(opts.feeCalibration?.length),
     },
+    feeDays: tape.days,
     warnings,
   };
 }

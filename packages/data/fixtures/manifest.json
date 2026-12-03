@@ -1,0 +1,16 @@
+[
+  {
+    "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "name": "SOL-USDC",
+    "from": 1795615200,
+    "to": 1796220000,
+    "snapshotAt": "2026-12-03T00:32:54.031Z"
+  },
+  {
+    "address": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+    "name": "STONK-SOL",
+    "from": 1795615200,
+    "to": 1796220000,
+    "snapshotAt": "2026-12-03T00:33:51.943Z"
+  }
+]

@@ -20,7 +20,7 @@ export function expandGrid(g: GridSpec): Strategy[] {
   return out;
 }
 
-export type GridRow = Omit<SimResult, "series" | "path" | "epochs"> & { paretoOptimal: boolean };
+export type GridRow = Omit<SimResult, "series" | "path" | "epochs" | "poolDaily" | "feeDays"> & { paretoOptimal: boolean };
 
 /** Runs every strategy and ranks by net PnL. Heavy per-run arrays are dropped; re-run one strategy to chart it. */
 export function runGrid(
@@ -32,7 +32,7 @@ export function runGrid(
 ): GridRow[] {
   const rows: GridRow[] = [];
   strategies.forEach((s, i) => {
-    const { series: _s, path: _p, epochs: _e, ...rest } = simulate(candles, pool, s, { ...opts, maxSeriesPoints: 2 });
+    const { series: _s, path: _p, epochs: _e, poolDaily: _d, feeDays: _f, ...rest } = simulate(candles, pool, s, { ...opts, maxSeriesPoints: 2 });
     rows.push({ ...rest, paretoOptimal: false });
     onProgress?.(i + 1, strategies.length);
   });

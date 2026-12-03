@@ -6,7 +6,19 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "dev": "pnpm --filter web dev",
-    "build": "pnpm -r build"
+    "build": "pnpm -r build",
+    "backtest": "tsx --env-file-if-exists=.env scripts/backtest.ts",
+    "snapshot-fixtures": "tsx --env-file-if-exists=.env scripts/snapshot-fixtures.ts"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@binwise/data": "workspace:*",
+    "@binwise/engine": "workspace:*"
+  }
 }
