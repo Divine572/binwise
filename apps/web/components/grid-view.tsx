@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { expandGrid, type GridRow, type Rebalance, type Shape, type SimOptions } from "@binwise/engine";
+import { expandGrid, type GridRow, type Rebalance, type Shape, type SimOptions, type SimResult } from "@binwise/engine";
 import { pct, usd } from "@/lib/format";
 import { controlsToQuery, LOAD_STEPS, toLiquidity, usePoolPayload, type Period } from "@/lib/pool-data";
+import { EquityChart } from "./equity-chart";
+import { BinHeatmap } from "./bin-heatmap";
+import { PnlBreakdown } from "./pnl-breakdown";
 import { LoadingState, PoolHeader } from "./pool-header";
 import { Field, NumberInput, Segmented, Slider } from "./ui";
 
@@ -46,7 +49,7 @@ const DEFAULT_SPEC: Spec = {
 };
 
 type SortKey = "net" | "vsHodl" | "fees" | "dd" | "inRange" | "rebalances";
-type Run = { rows: GridRow[]; ms: number; spec: Spec };
+type Run = { rows: GridRow[]; ms: number; spec: Spec; days: Period };
 
 const mins = (m: number) => (m % 60 === 0 ? `${m / 60}h` : `${m}m`);
 const rbLabel = (r: Rebalance) => (r.kind === "never" ? "Never" : r.kind === "outOfRange" ? `${mins(r.afterMinutes)} out of range` : `Every ${mins(r.minutes)}`);
@@ -55,9 +58,9 @@ const rbPhrase = (r: Rebalance) =>
 const shapeLabel = (s: Shape) => SHAPES.find((x) => x.value === s)!.label;
 const rowKey = (r: GridRow) => `${r.strategy.shape}|${r.strategy.rangePct}|${JSON.stringify(r.strategy.rebalance)}`;
 
-function toQuery(r: GridRow, spec: Spec) {
+function toQuery(r: GridRow, spec: Spec, days: Period) {
   const rb = r.strategy.rebalance;
-  return controlsToQuery({
+  return `days=${days}&` + controlsToQuery({
     shape: r.strategy.shape,
     rangePct: Math.round(r.strategy.rangePct * 1000) / 10,
     rebalanceKind: rb.kind,
@@ -66,6 +69,7 @@ function toQuery(r: GridRow, spec: Spec) {
     txCostUsd: spec.txCostUsd,
     depositUsd: spec.depositUsd,
     spreadBins: spec.spreadBins,
+    calibrate: spec.calibrate,
   });
 }
 
@@ -119,7 +123,7 @@ export function GridView({ params }: { params: Promise<{ address: string }> }) {
       if (d.id !== id) return;
       if (d.type === "progress") setProgress({ done: d.done, total: d.total });
       if (d.type === "grid") {
-        setRun({ rows: d.rows as GridRow[], ms: d.ms, spec: s });
+        setRun({ rows: d.rows as GridRow[], ms: d.ms, spec: s, days });
         setSelected(rowKey((d.rows as GridRow[])[0]!));
         setProgress(null);
         w.removeEventListener("message", onMsg);
@@ -132,7 +136,7 @@ export function GridView({ params }: { params: Promise<{ address: string }> }) {
     };
     w.addEventListener("message", onMsg);
     w.postMessage({ type: "grid", id, strategies, opts, calibrate: s.calibrate });
-  }, [payload, spec, strategies]);
+  }, [payload, spec, strategies, days]);
 
   // Run the default grid once the data is in, so the page opens with results.
   const autoRan = useRef<unknown>(null);
@@ -163,6 +167,25 @@ export function GridView({ params }: { params: Promise<{ address: string }> }) {
 
   const stale = run && JSON.stringify(run.spec) !== JSON.stringify(spec);
   const sel = run?.rows.find((r) => rowKey(r) === selected) ?? null;
+
+  // The selected strategy is replayed once more with its full time series, so its charts show right here.
+  const [preview, setPreview] = useState<{ key: string; result: SimResult } | null>(null);
+  useEffect(() => {
+    const w = worker.current;
+    if (!w || !sel || !run || !payload) return;
+    const key = rowKey(sel);
+    const id = ++seq.current;
+    const onMsg = (e: MessageEvent) => {
+      if (e.data.id !== id) return;
+      if (e.data.type === "result") setPreview({ key, result: e.data.result as SimResult });
+      if (e.data.type === "result" || e.data.type === "error") w.removeEventListener("message", onMsg);
+    };
+    w.addEventListener("message", onMsg);
+    const opts: Omit<SimOptions, "feeCalibration"> = { liquidity: toLiquidity({ liquidityKind: "tvl", spreadBins: run.spec.spreadBins, activeSharePct: 5 }, payload.card.tvlUsd) };
+    w.postMessage({ type: "run", id, strategy: sel.strategy, opts, calibrate: run.spec.calibrate });
+    return () => w.removeEventListener("message", onMsg);
+  }, [sel, run, payload]);
+  const previewResult = preview && sel && preview.key === rowKey(sel) ? preview.result : null;
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-5">
@@ -204,8 +227,19 @@ export function GridView({ params }: { params: Promise<{ address: string }> }) {
             <div className={`space-y-5 transition-opacity ${progress ? "opacity-60" : ""}`}>
               <Finding run={run} />
               <FrontierChart run={run} selected={selected} onSelect={setSelected} />
-              {sel ? <SelectedStrip row={sel} spec={run.spec} address={address} /> : null}
-              <GridTable rows={rows} spec={run.spec} sort={sort} setSort={setSort} selected={selected} onSelect={setSelected} address={address} />
+              {sel ? <SelectedStrip row={sel} spec={run.spec} address={address} days={run.days} /> : null}
+              {sel ? (
+                previewResult && payload ? (
+                  <div className="space-y-5">
+                    <EquityChart result={previewResult} />
+                    <BinHeatmap result={previewResult} pool={payload.pool} symbolY={payload.card.symbolY} />
+                    <PnlBreakdown result={previewResult} />
+                  </div>
+                ) : (
+                  <div className="skeleton h-[360px] w-full" />
+                )
+              ) : null}
+              <GridTable days={run.days} rows={rows} spec={run.spec} sort={sort} setSort={setSort} selected={selected} onSelect={setSelected} address={address} />
               <p className="text-[13px] text-ink-3">
                 Same data and assumptions as the backtest tab: other LPs&apos; liquidity is the pool&apos;s TVL spread over ±{run.spec.spreadBins} bins; fee level{" "}
                 {run.spec.calibrate ? "calibrated to Meteora's daily pool fees" : "from the fee model alone"}; {run.spec.rebalanceCostBps} bps swap cost plus{" "}
@@ -498,7 +532,7 @@ function FrontierChart({ run, selected, onSelect }: { run: Run; selected: string
   );
 }
 
-function SelectedStrip({ row, spec, address }: { row: GridRow; spec: Spec; address: string }) {
+function SelectedStrip({ row, spec, address, days }: { row: GridRow; spec: Spec; address: string; days: Period }) {
   const s = row.strategy;
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-md border border-line-strong bg-surface-2 px-4 py-3 text-[13px]">
@@ -520,7 +554,7 @@ function SelectedStrip({ row, spec, address }: { row: GridRow; spec: Spec; addre
         </div>
       ))}
       <Link
-        href={`/pool/${address}?${toQuery(row, spec)}`}
+        href={`/pool/${address}?${toQuery(row, spec, days)}`}
         className="ml-auto inline-flex h-9 items-center rounded-xs bg-accent-strong px-4 text-[13px] font-semibold text-white hover:bg-[#2a7bd6]"
       >
         Open in backtest
@@ -537,7 +571,9 @@ function GridTable({
   selected,
   onSelect,
   address,
+  days,
 }: {
+  days: Period;
   rows: GridRow[];
   spec: Spec;
   sort: SortKey;
@@ -618,7 +654,7 @@ function GridTable({
                   <td className="num whitespace-nowrap px-3 py-2 text-right text-ink-2">{pct(r.maxDrawdownPct, { digits: 1 })}</td>
                   <td className="py-1.5 pl-3 pr-4 text-right">
                     <Link
-                      href={`/pool/${address}?${toQuery(r, spec)}`}
+                      href={`/pool/${address}?${toQuery(r, spec, days)}`}
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex h-8 items-center rounded-xs border border-line-strong px-2.5 text-[13px] text-ink-2 hover:border-accent-strong hover:text-ink"
                     >

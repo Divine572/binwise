@@ -85,6 +85,7 @@ const Q: Record<string, keyof Controls> = {
 export function controlsToQuery(c: Partial<Controls>): string {
   const q = new URLSearchParams();
   for (const [k, f] of Object.entries(Q)) if (c[f] !== undefined) q.set(k, String(c[f]));
+  if (c.calibrate === false) q.set("cal", "0");
   return q.toString();
 }
 
@@ -105,5 +106,12 @@ export function controlsFromQuery(sp: URLSearchParams): Controls {
   c.txCostUsd = num("tx") ?? c.txCostUsd;
   c.depositUsd = num("dep") || c.depositUsd;
   c.spreadBins = num("spread") || c.spreadBins;
+  if (sp.get("cal") === "0") c.calibrate = false;
   return c;
+}
+
+/** Backtest window from the URL (?days=), so a grid run opens in the backtest on the same data. */
+export function periodFromQuery(sp: URLSearchParams): Period {
+  const d = sp.get("days");
+  return (PERIODS as readonly string[]).includes(d ?? "") ? (d as Period) : "7";
 }

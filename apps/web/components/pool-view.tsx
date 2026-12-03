@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { use, useMemo, useState } from "react";
 import type { SimOptions } from "@binwise/engine";
-import { controlsFromQuery, controlsToQuery, LOAD_STEPS, toLiquidity, toStrategy, usePoolPayload, type Period } from "@/lib/pool-data";
+import { controlsFromQuery, controlsToQuery, LOAD_STEPS, periodFromQuery, toLiquidity, toStrategy, usePoolPayload, type Period } from "@/lib/pool-data";
 import { useSimulation } from "@/lib/use-simulation";
 import { AssumptionsCard } from "./assumptions-card";
 import { BinHeatmap } from "./bin-heatmap";
@@ -18,7 +18,7 @@ import { StrategyPanel, type Controls } from "./strategy-panel";
 export function PoolView({ params }: { params: Promise<{ address: string }> }) {
   const { address } = use(params);
   const sp = useSearchParams();
-  const [days, setDays] = useState<Period>("7");
+  const [days, setDays] = useState<Period>(() => periodFromQuery(new URLSearchParams(sp.toString())));
   const [c, setC] = useState<Controls>(() => controlsFromQuery(new URLSearchParams(sp.toString())));
   const set = (patch: Partial<Controls>) => setC((prev) => ({ ...prev, ...patch }));
   const { payload, error: loadError, loading, step } = usePoolPayload(address, days);
