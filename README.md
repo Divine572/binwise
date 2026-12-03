@@ -86,7 +86,7 @@ The app and the docs deploy as two Vercel projects from this one repository.
    - `COINGECKO_API_KEY`: leave it out to deploy the offline demo.
    - `ENABLE_EXPERIMENTAL_COREPACK=1`: makes Vercel use the pnpm version pinned in `package.json`.
    - Optional: `SOLANA_RPC_URL_MAINNET` (recommended, since public mainnet RPC is rate-limited).
-2. **Docs.** Import the same repo again as a second project with **Root Directory** `apps/docs`; Vercel detects Astro. Set `PUBLIC_APP_URL` to the app's URL and `DOCS_SITE` to the docs URL, plus `ENABLE_EXPERIMENTAL_COREPACK=1`.
+2. **Docs.** Import the same repo again as a second project with **Root Directory** `apps/docs`; Vercel detects Astro. Set `PUBLIC_APP_URL` to the app's URL, plus `ENABLE_EXPERIMENTAL_COREPACK=1`. The docs' own address is taken from Vercel automatically (set `DOCS_SITE` only when hosting elsewhere).
 3. **Link them.** In the app project, set `NEXT_PUBLIC_DOCS_URL` to the docs URL and redeploy.
 
 On Vercel the data cache lives in `/tmp` (the rest of the filesystem is read-only), and the fixture snapshot and saved calibration runs are bundled with the functions. The slow routes (backtest, calibration, survivorship) allow up to 300 seconds; a cold instance re-downloads history, so first loads there take longer than locally.

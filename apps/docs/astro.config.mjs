@@ -5,7 +5,10 @@ import starlight from "@astrojs/starlight";
 const APP_URL = process.env.PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export default defineConfig({
-  site: process.env.DOCS_SITE ?? "http://localhost:4321",
+  // On Vercel the project's production domain is provided at build time, so DOCS_SITE is only needed elsewhere.
+  site:
+    process.env.DOCS_SITE ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:4321"),
   integrations: [
     starlight({
       title: "Binwise docs",
