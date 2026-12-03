@@ -1,0 +1,43 @@
+{
+ "wallet": "Esf9pa8e2dtAw56rUByEEGBRXXo8vb4Enfxw2UWraDzc",
+ "generatedAt": "2026-12-03T01:59:18.000Z",
+ "daysBack": 14,
+ "assumptions": {
+  "shape": "spot",
+  "spreadBins": 50,
+  "minSeconds": 600,
+  "maxEpisodes": 60
+ },
+ "pools": [],
+ "skipped": {
+  "top-up": 6,
+  "too-short": 1
+ },
+ "stats": {
+  "calibrated": {
+   "n": 0,
+   "medianAbsPctErr": null,
+   "biasPct": null,
+   "p25Pct": null,
+   "p75Pct": null,
+   "within25": null,
+   "within50": null,
+   "totalRatio": null,
+   "totalSimUsd": 0,
+   "totalActualUsd": 0
+  },
+  "model": {
+   "n": 0,
+   "medianAbsPctErr": null,
+   "biasPct": null,
+   "p25Pct": null,
+   "p75Pct": null,
+   "within25": null,
+   "within50": null,
+   "totalRatio": null,
+   "totalSimUsd": 0,
+   "totalActualUsd": 0
+  },
+  "impliedSpreadBins": null
+ }
+}

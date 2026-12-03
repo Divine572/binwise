@@ -46,7 +46,21 @@ export function positionTokens(
 }
 
 function buildPosition(strategy: Strategy, ctx: Ctx, centerBin: number): Position {
-  const { minBin, maxBin } = rangeToBins(centerBin, strategy.rangePct, ctx.binStep);
+  if (strategy.bins && strategy.deposit) {
+    const { minBin, maxBin } = strategy.bins;
+    if (maxBin < minBin) throw new Error("bins.maxBin < bins.minBin");
+    const liq = new Float64Array(maxBin - minBin + 1);
+    const nBid = Math.max(0, Math.min(maxBin, centerBin) - minBin + 1);
+    const nAsk = Math.max(0, maxBin - Math.max(minBin, centerBin) + 1);
+    for (let b = minBin; b <= maxBin; b++) {
+      let L = 0;
+      if (b <= centerBin && nBid > 0) L += strategy.deposit.y / nBid;
+      if (b >= centerBin && nAsk > 0) L += (strategy.deposit.x * priceOf(ctx, b)) / nAsk;
+      liq[b - minBin] = L;
+    }
+    return { minBin, maxBin, centerBin, liq };
+  }
+  const { minBin, maxBin } = strategy.bins ?? rangeToBins(centerBin, strategy.rangePct, ctx.binStep);
   const w = shapeWeights(strategy.shape, minBin, maxBin, centerBin);
   const liq = new Float64Array(maxBin - minBin + 1);
   w.forEach((bw, i) => (liq[i] = bw.weight));

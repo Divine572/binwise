@@ -33,6 +33,17 @@ export type Strategy = {
   rebalanceCostBps: number; // swap cost + slippage on the notional swapped at each rebalance
   txCostUsd: number; // fixed cost per rebalance
   depositUsd: number;
+  /**
+   * Replay a fixed, real position instead of a range around entry: the exact bin ids it covered.
+   * Used by the calibration report. `rangePct` is ignored when set.
+   */
+  bins?: { minBin: number; maxBin: number };
+  /**
+   * Actual token amounts deposited (human units). With `bins`, liquidity is laid out the way Meteora's
+   * spot strategy does: Y spread evenly over bins at or below the active bin, X evenly over bins at or
+   * above it. `depositUsd` should equal their value at entry.
+   */
+  deposit?: { x: number; y: number };
 };
 
 /**

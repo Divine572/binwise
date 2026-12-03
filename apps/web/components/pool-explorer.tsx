@@ -30,27 +30,9 @@ export function PoolExplorer() {
   const [sort, setSort] = useState<SortKey>("volume");
   const [open, setOpen] = useState<Record<string, Expanded>>({});
 
-  useEffect(() => {
-    fetch("/api/pools/featured")
-      .then((r) => r.json())
-      .then((j) => {
-        setGroups(j.groups ?? []);
-        setMode(j.mode);
-        if (j.warning) setWarning(j.warning);
-        // The first pair opens so the bin-step tiers are visible without a click.
-        const first = (j.groups ?? [])[0] as PairGroup | undefined;
-        if (first) expand(first, j.mode);
-      })
-      .catch((e) => setWarning(String(e)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   function toggle(g: PairGroup) {
     if (open[g.key]) {
-      setOpen((prev) => {
-        const { [g.key]: _, ...rest } = prev;
-        return rest;
-      });
+      setOpen((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => k !== g.key)));
     } else expand(g, mode);
   }
 
@@ -68,6 +50,20 @@ export function PoolExplorer() {
       })
       .catch((e) => setOpen((prev) => (prev[g.key] ? { ...prev, [g.key]: { status: "error", pools: g.pools, error: (e as Error).message } } : prev)));
   }
+
+  useEffect(() => {
+    fetch("/api/pools/featured")
+      .then((r) => r.json())
+      .then((j) => {
+        setGroups(j.groups ?? []);
+        setMode(j.mode);
+        if (j.warning) setWarning(j.warning);
+        // The first pair opens so the bin-step tiers are visible without a click.
+        const first = (j.groups ?? [])[0] as PairGroup | undefined;
+        if (first) expand(first, j.mode);
+      })
+      .catch((e) => setWarning(String(e)));
+  }, []);
 
   const rows = useMemo(() => {
     if (!groups) return null;
@@ -212,7 +208,7 @@ export function PoolExplorer() {
                           </Link>
                         </td>
                       </tr>
-                      {ex ? <PairTiers g={g} ex={ex} volume={volume24hUsd} /> : null}
+                      {ex ? <PairTiers ex={ex} volume={volume24hUsd} /> : null}
                     </Fragment>
                   );
                 })}
@@ -227,7 +223,7 @@ export function PoolExplorer() {
   );
 }
 
-function PairTiers({ g, ex, volume }: { g: PairGroup; ex: Expanded; volume: number }) {
+function PairTiers({ ex, volume }: { ex: Expanded; volume: number }) {
   const pools = [...ex.pools].sort((a, b) => b.tvlUsd - a.tvlUsd);
   return (
     <>

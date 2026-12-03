@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export const NAV = [
+export const NAV: { href: string; label: string; match: (p: string) => boolean; soon?: boolean }[] = [
   { href: "/", label: "Pools", match: (p: string) => p === "/" || p.startsWith("/pool") },
-  { href: "/calibrate", label: "Calibration", match: (p: string) => p.startsWith("/calibrate"), soon: true },
+  { href: "/calibrate", label: "Calibration", match: (p: string) => p.startsWith("/calibrate") },
   { href: "/methodology", label: "Methodology", match: (p: string) => p.startsWith("/methodology") },
 ];
 

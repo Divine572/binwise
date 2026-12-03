@@ -1,0 +1,541 @@
+{
+ "generatedAt": "2026-12-03T01:48:44.312Z",
+ "from": 1795651200,
+ "to": 1796256000,
+ "pools": [
+  {
+   "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+   "name": "SOL-USDC",
+   "binStep": 4,
+   "baseFeePct": 0.04,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 6409.506354395535,
+     "meteoraFeesUsd": 4064.770720769946,
+     "simVolumeUsd": 9384577.61822877,
+     "meteoraVolumeUsd": 9384577.61822876
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 15212.075402919243,
+     "meteoraFeesUsd": 6744.161679950909,
+     "simVolumeUsd": 14110239.121791821,
+     "meteoraVolumeUsd": 14110239.121791806
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 3498.871016607401,
+     "meteoraFeesUsd": 2978.8003806147867,
+     "simVolumeUsd": 7218909.097739437,
+     "meteoraVolumeUsd": 7218909.097739432
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 9749.92362760094,
+     "meteoraFeesUsd": 6068.357600638614,
+     "simVolumeUsd": 12291126.644554548,
+     "meteoraVolumeUsd": 12291126.644554544
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 9930.108384835135,
+     "meteoraFeesUsd": 7607.761055897441,
+     "simVolumeUsd": 17595295.042445656,
+     "meteoraVolumeUsd": 17595295.042445656
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 9274.344332255652,
+     "meteoraFeesUsd": 6405.37808678482,
+     "simVolumeUsd": 14815697.449291734,
+     "meteoraVolumeUsd": 14815697.44929175
+    }
+   ],
+   "simFeesUsd": 54074.82911861391,
+   "meteoraFeesUsd": 33869.22952465652,
+   "simRatePct": 0.07170221209776172,
+   "meteoraRatePct": 0.044909964923564506,
+   "feeParamDefaults": [
+    "bin-step 4 preset"
+   ]
+  },
+  {
+   "address": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+   "name": "STONK-SOL",
+   "binStep": 20,
+   "baseFeePct": 0.2,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 925.2240350009376,
+     "meteoraFeesUsd": 911.1569993260432,
+     "simVolumeUsd": 451795.1800183133,
+     "meteoraVolumeUsd": 451795.1800183133
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 1565.9846869722028,
+     "meteoraFeesUsd": 1556.9773254784022,
+     "simVolumeUsd": 762938.6232412503,
+     "meteoraVolumeUsd": 762938.623241251
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 851.8004401844122,
+     "meteoraFeesUsd": 836.0895354224469,
+     "simVolumeUsd": 410129.7787284319,
+     "meteoraVolumeUsd": 410129.77872843266
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 1081.6095383924614,
+     "meteoraFeesUsd": 1081.1398110167192,
+     "simVolumeUsd": 526536.5453948042,
+     "meteoraVolumeUsd": 526536.5453948042
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 1821.4785550424676,
+     "meteoraFeesUsd": 1711.0374824643118,
+     "simVolumeUsd": 850674.5956144246,
+     "meteoraVolumeUsd": 850674.5956144234
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 37344.81550491932,
+     "meteoraFeesUsd": 16500.955595143838,
+     "simVolumeUsd": 7110086.373851013,
+     "meteoraVolumeUsd": 7110086.373851009
+    },
+    {
+     "day": 1796169600,
+     "simFeesUsd": 0.8999089421711006,
+     "meteoraFeesUsd": 0.21161509708588097,
+     "simVolumeUsd": 105.11625149645698,
+     "meteoraVolumeUsd": 105.11625149645688
+    }
+   ],
+   "simFeesUsd": 43591.812669453975,
+   "meteoraFeesUsd": 22597.56836394885,
+   "simRatePct": 0.43107857082504236,
+   "meteoraRatePct": 0.22346690531816976,
+   "feeParamDefaults": [
+    "bin-step 20 preset"
+   ]
+  },
+  {
+   "address": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+   "name": "ANT-USDC",
+   "binStep": 2,
+   "baseFeePct": 0.03,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 193.01797218114166,
+     "meteoraFeesUsd": 149.44129041962447,
+     "simVolumeUsd": 432675.1983562013,
+     "meteoraVolumeUsd": 432675.1983562008
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 755.7764711899028,
+     "meteoraFeesUsd": 411.6288680588579,
+     "simVolumeUsd": 786605.5756926755,
+     "meteoraVolumeUsd": 786605.5756926757
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 53.75259001967818,
+     "meteoraFeesUsd": 48.353753079663825,
+     "simVolumeUsd": 140467.2440887238,
+     "meteoraVolumeUsd": 140467.24408872364
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 101.17429588070091,
+     "meteoraFeesUsd": 84.42439225779188,
+     "simVolumeUsd": 256184.07292970404,
+     "meteoraVolumeUsd": 256184.072929704
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 1515.9179156977764,
+     "meteoraFeesUsd": 645.4266688231326,
+     "simVolumeUsd": 1193231.8262039884,
+     "meteoraVolumeUsd": 1193231.8262039896
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 4221.827829495798,
+     "meteoraFeesUsd": 1646.8885313558408,
+     "simVolumeUsd": 3253283.629025979,
+     "meteoraVolumeUsd": 3253283.629025975
+    },
+    {
+     "day": 1796169600,
+     "simFeesUsd": 0.03209985139500629,
+     "meteoraFeesUsd": 0.010713837718370117,
+     "simVolumeUsd": 31.328714923860595,
+     "meteoraVolumeUsd": 31.32871492386061
+    }
+   ],
+   "simFeesUsd": 6841.499174316394,
+   "meteoraFeesUsd": 2986.17421783263,
+   "simRatePct": 0.11284986414575555,
+   "meteoraRatePct": 0.049256653580118645,
+   "feeParamDefaults": [
+    "bin-step 2 preset"
+   ]
+  },
+  {
+   "address": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+   "name": "SOL-HYPE",
+   "binStep": 4,
+   "baseFeePct": 0.04,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 2847.9624013910698,
+     "meteoraFeesUsd": 2141.3671133653916,
+     "simVolumeUsd": 5099271.543765683,
+     "meteoraVolumeUsd": 5099271.543765674
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 4889.878612071686,
+     "meteoraFeesUsd": 2770.8705625379707,
+     "simVolumeUsd": 6435932.66416173,
+     "meteoraVolumeUsd": 6435932.664161729
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 1976.605014703324,
+     "meteoraFeesUsd": 1836.439732111601,
+     "simVolumeUsd": 4427363.824718249,
+     "meteoraVolumeUsd": 4427363.824718265
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 3340.200446346799,
+     "meteoraFeesUsd": 2762.4684613352324,
+     "simVolumeUsd": 6584042.079686584,
+     "meteoraVolumeUsd": 6584042.079686573
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 4503.381566712362,
+     "meteoraFeesUsd": 3374.7827461472853,
+     "simVolumeUsd": 7834278.729677082,
+     "meteoraVolumeUsd": 7834278.729677087
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 3397.7144628095116,
+     "meteoraFeesUsd": 2717.3491009635927,
+     "simVolumeUsd": 6253748.881632074,
+     "meteoraVolumeUsd": 6253748.881632086
+    }
+   ],
+   "simFeesUsd": 20955.74250403475,
+   "meteoraFeesUsd": 15603.277716461072,
+   "simRatePct": 0.057201991902082874,
+   "meteoraRatePct": 0.04259159824144192,
+   "feeParamDefaults": [
+    "bin-step 4 preset"
+   ]
+  },
+  {
+   "address": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+   "name": "MU-USDC",
+   "binStep": 20,
+   "baseFeePct": 0.2,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 915.9535712053782,
+     "meteoraFeesUsd": 746.6115468681328,
+     "simVolumeUsd": 255203.32601563545,
+     "meteoraVolumeUsd": 255203.32601563557
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 3522.650573797681,
+     "meteoraFeesUsd": 3409.9783694941952,
+     "simVolumeUsd": 1662028.9856176313,
+     "meteoraVolumeUsd": 1662028.985617633
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 237.75623487988963,
+     "meteoraFeesUsd": 237.35182510786981,
+     "simVolumeUsd": 118379.29909553792,
+     "meteoraVolumeUsd": 118379.29909553794
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 2685.129728924057,
+     "meteoraFeesUsd": 2680.405155392922,
+     "simVolumeUsd": 1336040.3799511467,
+     "meteoraVolumeUsd": 1336040.379951145
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 12140.191846657106,
+     "meteoraFeesUsd": 11836.565111379317,
+     "simVolumeUsd": 5870900.350109744,
+     "meteoraVolumeUsd": 5870900.350109747
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 12302.23450804285,
+     "meteoraFeesUsd": 12193.061338131469,
+     "simVolumeUsd": 6048562.719649541,
+     "meteoraVolumeUsd": 6048562.719649539
+    },
+    {
+     "day": 1796169600,
+     "simFeesUsd": 1.8077580077570912,
+     "meteoraFeesUsd": 1.7411525694300154,
+     "simVolumeUsd": 870.5753010971397,
+     "meteoraVolumeUsd": 870.5753010971392
+    }
+   ],
+   "simFeesUsd": 31805.72422151472,
+   "meteoraFeesUsd": 31105.714498943336,
+   "simRatePct": 0.20798949841529132,
+   "meteoraRatePct": 0.2034118736434283,
+   "feeParamDefaults": [
+    "bin-step 20 preset"
+   ]
+  },
+  {
+   "address": "BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y",
+   "name": "SOL-USDC",
+   "binStep": 10,
+   "baseFeePct": 0.1,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 3305.668056576299,
+     "meteoraFeesUsd": 3291.0537894786353,
+     "simVolumeUsd": 3241015.6284547835,
+     "meteoraVolumeUsd": 3241015.6284547816
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 6041.676932224462,
+     "meteoraFeesUsd": 5386.211011205049,
+     "simVolumeUsd": 5258883.570547178,
+     "meteoraVolumeUsd": 5258883.570547177
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 2100.0519540396726,
+     "meteoraFeesUsd": 2092.639432574058,
+     "simVolumeUsd": 2080277.8307862382,
+     "meteoraVolumeUsd": 2080277.8307862391
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 4419.6622382405885,
+     "meteoraFeesUsd": 4378.659402438689,
+     "simVolumeUsd": 4099495.2309359037,
+     "meteoraVolumeUsd": 4099495.230935904
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 5491.790992018852,
+     "meteoraFeesUsd": 5463.466868497784,
+     "simVolumeUsd": 5404992.200741312,
+     "meteoraVolumeUsd": 5404992.200741312
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 4334.986739225281,
+     "meteoraFeesUsd": 4302.8046843144,
+     "simVolumeUsd": 4245208.061816914,
+     "meteoraVolumeUsd": 4245208.061816916
+    }
+   ],
+   "simFeesUsd": 25693.836912325158,
+   "meteoraFeesUsd": 24914.835188508616,
+   "simRatePct": 0.10560613043795275,
+   "meteoraRatePct": 0.10240429810993261,
+   "feeParamDefaults": [
+    "bin-step 10 preset"
+   ]
+  },
+  {
+   "address": "3p56hq3LRGtzREyEqfr7RxTt9v4UHiTezY6YLpw4kM3E",
+   "name": "ANT-USDC",
+   "binStep": 50,
+   "baseFeePct": 0.25,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 941.8696942493863,
+     "meteoraFeesUsd": 945.9448094530758,
+     "simVolumeUsd": 376168.96496752056,
+     "meteoraVolumeUsd": 376168.96496752056
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 4215.993541665765,
+     "meteoraFeesUsd": 4250.378672616253,
+     "simVolumeUsd": 1661535.5307274575,
+     "meteoraVolumeUsd": 1661535.530727457
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 435.6693333513957,
+     "meteoraFeesUsd": 438.020061161498,
+     "simVolumeUsd": 174267.73334055816,
+     "meteoraVolumeUsd": 174267.7333405582
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 638.0775272020798,
+     "meteoraFeesUsd": 640.2069369276771,
+     "simVolumeUsd": 254772.96346196096,
+     "meteoraVolumeUsd": 254772.96346196087
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 10903.122626098464,
+     "meteoraFeesUsd": 9950.481954101335,
+     "simVolumeUsd": 3775109.3515127916,
+     "meteoraVolumeUsd": 3775109.351512792
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 5238.190192498114,
+     "meteoraFeesUsd": 5206.639820985696,
+     "simVolumeUsd": 2020988.6025233425,
+     "meteoraVolumeUsd": 2020988.6025233436
+    }
+   ],
+   "simFeesUsd": 22372.922915065206,
+   "meteoraFeesUsd": 21431.672255245536,
+   "simRatePct": 0.2707654316837774,
+   "meteoraRatePct": 0.25937406622847964,
+   "feeParamDefaults": [
+    "bin-step 50 preset"
+   ]
+  },
+  {
+   "address": "DPAU7wDyMXDgNAfzQYMfyNqmTjzcoRsSPA2LeGH71hgi",
+   "name": "SKHY-USDC",
+   "binStep": 80,
+   "baseFeePct": 0.1,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 49.642138006327784,
+     "meteoraFeesUsd": 49.56227659932626,
+     "simVolumeUsd": 47936.050897512156,
+     "meteoraVolumeUsd": 47936.05089751223
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 66.91641775294293,
+     "meteoraFeesUsd": 68.31587105802639,
+     "simVolumeUsd": 64909.125907850874,
+     "meteoraVolumeUsd": 64909.12590785088
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 10.354371178531489,
+     "meteoraFeesUsd": 10.33824219645774,
+     "simVolumeUsd": 10233.001726977622,
+     "meteoraVolumeUsd": 10233.00172697762
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 955.3360329284134,
+     "meteoraFeesUsd": 965.7632301588957,
+     "simVolumeUsd": 944962.8945459406,
+     "meteoraVolumeUsd": 944962.8945459404
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 3489.2086666831256,
+     "meteoraFeesUsd": 3271.3573903479146,
+     "simVolumeUsd": 3178868.178967195,
+     "meteoraVolumeUsd": 3178868.178967198
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 3844.610334231581,
+     "meteoraFeesUsd": 3760.5116705352107,
+     "simVolumeUsd": 3501640.78521749,
+     "meteoraVolumeUsd": 3501640.7852174877
+    }
+   ],
+   "simFeesUsd": 8416.067960780922,
+   "meteoraFeesUsd": 8125.848680895831,
+   "simRatePct": 0.10861474624681837,
+   "meteoraRatePct": 0.10486928059854328,
+   "feeParamDefaults": [
+    "bin-step 80 preset"
+   ]
+  },
+  {
+   "address": "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+   "name": "ANT-SOL",
+   "binStep": 15,
+   "baseFeePct": 0.15,
+   "days": [
+    {
+     "day": 1795651200,
+     "simFeesUsd": 642.3088853776478,
+     "meteoraFeesUsd": 637.0691366145712,
+     "simVolumeUsd": 421759.78297969,
+     "meteoraVolumeUsd": 421759.7829796909
+    },
+    {
+     "day": 1795737600,
+     "simFeesUsd": 3572.7971863075213,
+     "meteoraFeesUsd": 2773.2554954093334,
+     "simVolumeUsd": 1792059.5222128103,
+     "meteoraVolumeUsd": 1792059.5222128143
+    },
+    {
+     "day": 1795824000,
+     "simFeesUsd": 495.49834439809064,
+     "meteoraFeesUsd": 492.5071395628305,
+     "simVolumeUsd": 326779.3777616255,
+     "meteoraVolumeUsd": 326779.37776162545
+    },
+    {
+     "day": 1795910400,
+     "simFeesUsd": 802.149420400384,
+     "meteoraFeesUsd": 782.7716175575113,
+     "simVolumeUsd": 514285.8735753915,
+     "meteoraVolumeUsd": 514285.8735753913
+    },
+    {
+     "day": 1795996800,
+     "simFeesUsd": 2202.8688019804827,
+     "meteoraFeesUsd": 1816.3147218824797,
+     "simVolumeUsd": 1140936.7551886719,
+     "meteoraVolumeUsd": 1140936.7551886735
+    },
+    {
+     "day": 1796083200,
+     "simFeesUsd": 2368.7544039842087,
+     "meteoraFeesUsd": 2134.4006928430963,
+     "simVolumeUsd": 1375549.8895682462,
+     "meteoraVolumeUsd": 1375549.8895682448
+    }
+   ],
+   "simFeesUsd": 10084.377042448335,
+   "meteoraFeesUsd": 8636.318803869823,
+   "simRatePct": 0.1810035030536081,
+   "meteoraRatePct": 0.15501244652080765,
+   "feeParamDefaults": [
+    "bin-step 15 preset"
+   ]
+  }
+ ]
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SolanaMark, Wordmark } from "./logo";
 import { ActiveNav, NavLinks } from "./site-nav";
+import { WalletButton } from "./wallet-button";
 
 export function SiteHeader() {
   return (
@@ -20,14 +21,7 @@ export function SiteHeader() {
             <SolanaMark />
             Mainnet
           </span>
-          <button
-            type="button"
-            disabled
-            title="Wallet connection arrives with the calibration and open-position features"
-            className="h-8 cursor-not-allowed rounded-xs border border-line-strong bg-surface-2 px-3.5 text-[13px] font-medium text-ink-2"
-          >
-            Connect wallet
-          </button>
+          <WalletButton />
         </div>
       </div>
     </header>

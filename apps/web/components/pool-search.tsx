@@ -81,11 +81,13 @@ export function PoolSearch({ autoFocus = false }: { autoFocus?: boolean }) {
           aria-label="Search DLMM pools"
           role="combobox"
           aria-expanded={open && results.length > 0}
+          aria-controls="pool-search-results"
+          aria-autocomplete="list"
         />
         {loading ? <span className="size-3.5 animate-spin rounded-full border-2 border-ink-3 border-t-transparent" aria-label="Searching" /> : null}
       </div>
       {open && (results.length > 0 || error) ? (
-        <div className="absolute inset-x-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-sm border border-line-strong bg-surface-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)]" role="listbox">
+        <div className="absolute inset-x-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-sm border border-line-strong bg-surface-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)]" role="listbox" id="pool-search-results">
           {error ? <div className="px-4 py-3 text-[13px] text-loss">{error}</div> : null}
           {results.map((p, i) => (
             <button

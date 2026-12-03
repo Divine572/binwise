@@ -16,7 +16,8 @@ export function PnlBreakdown({ result }: { result: SimResult }) {
   ];
   const max = Math.max(...rows.map((r) => Math.abs(r.v)), Math.abs(p.netUsd), 1e-9);
 
-  const Bar = ({ v }: { v: number }) => {
+  // A render helper, not a component: defined per render, so it must not be used as <Bar />.
+  const bar = (v: number) => {
     const w = (Math.abs(v) / max) * 50;
     return (
       <div className="relative h-5 flex-1">
@@ -42,13 +43,13 @@ export function PnlBreakdown({ result }: { result: SimResult }) {
         {rows.map((r) => (
           <div key={r.label} className="flex items-center gap-4" title={r.help}>
             <span className="w-36 shrink-0 text-[13px] text-ink-2">{r.label}</span>
-            <Bar v={r.v} />
+            {bar(r.v)}
             <span className="num w-24 shrink-0 text-right text-[13px] font-medium">{usd(r.v, { sign: true })}</span>
           </div>
         ))}
         <div className="flex items-center gap-4 border-t border-line pt-3">
           <span className="w-36 shrink-0 text-[13px] font-semibold">Net PnL</span>
-          <Bar v={p.netUsd} />
+          {bar(p.netUsd)}
           <span className="num w-24 shrink-0 text-right text-[14px] font-semibold">{usd(p.netUsd, { sign: true })}</span>
         </div>
       </div>

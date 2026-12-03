@@ -1,0 +1,140 @@
+{
+ "wallet": "FaUYmAHyyZTrVTU9Ghg9Qp7MYQSN6BdFbSfRt8LEkepc",
+ "generatedAt": "2026-12-03T01:59:23.000Z",
+ "daysBack": 14,
+ "assumptions": {
+  "shape": "spot",
+  "spreadBins": 50,
+  "minSeconds": 600,
+  "maxEpisodes": 60
+ },
+ "pools": [
+  {
+   "pool": "BFKBQT4yFZPtzyttHQayNmjDJYduvFaPXuytMgnaqexV",
+   "name": "XMR-SOL",
+   "binStep": 8,
+   "rows": [
+    {
+     "position": "4shDz7VKaujRpwm1NncUTMaqdBMX65J87a8o8WnLZ6Lr",
+     "pool": "BFKBQT4yFZPtzyttHQayNmjDJYduvFaPXuytMgnaqexV",
+     "start": 1796177733,
+     "end": 1796263028,
+     "depositX": 0,
+     "depositY": 0.999999964,
+     "depositUsd": 72.1500292536738,
+     "feesUsd": 0.6251146298764994,
+     "lowerBinId": -6594,
+     "upperBinId": -6525,
+     "name": "XMR-SOL",
+     "binStep": 8,
+     "simFeesUsd": 0.8080873443430551,
+     "simFeesModelUsd": 0.7208162008659769,
+     "timeInRangePct": 62.68446943078004
+    }
+   ]
+  },
+  {
+   "pool": "3h9GhSUzozu2eRQ9MCLCeHWYshywm4mqbzPtz2h1zGMF",
+   "name": "SPCX-SOL",
+   "binStep": 10,
+   "rows": [
+    {
+     "position": "F5Ud2suZMFcaCTwrxubkA19WXPQH4HJoCZ5ajz9SzqRK",
+     "pool": "3h9GhSUzozu2eRQ9MCLCeHWYshywm4mqbzPtz2h1zGMF",
+     "start": 1796239204,
+     "end": 1796262959,
+     "depositX": 0,
+     "depositY": 2.999999964,
+     "depositUsd": 217.2103727545788,
+     "feesUsd": 0.006933346149289932,
+     "lowerBinId": 7498,
+     "upperBinId": 7567,
+     "name": "SPCX-SOL",
+     "binStep": 10,
+     "simFeesUsd": 0.1388029583978376,
+     "simFeesModelUsd": 0.14552219138323313,
+     "timeInRangePct": 25.5050505050505
+    }
+   ]
+  },
+  {
+   "pool": "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+   "name": "ANT-SOL",
+   "binStep": 15,
+   "rows": [
+    {
+     "position": "3i1KKpNjJGKmQhQWS7afy78DQUMoMny3HzjsJJnnDosC",
+     "pool": "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+     "start": 1796239284,
+     "end": 1796262942,
+     "depositX": 0,
+     "depositY": 4.999999964,
+     "depositUsd": 362.3283994025377,
+     "feesUsd": 0.000217170763646635,
+     "lowerBinId": 4821,
+     "upperBinId": 4890,
+     "name": "ANT-SOL",
+     "binStep": 15,
+     "simFeesUsd": 0.011191578120417272,
+     "simFeesModelUsd": 0.011455585564611494,
+     "timeInRangePct": 1.7721518987341773
+    }
+   ]
+  },
+  {
+   "pool": "8AW7UaDsPZCshkAXVn2uGvLixZHZy9dHgKc43rVHnCPt",
+   "name": "DJT-SOL",
+   "binStep": 15,
+   "rows": [
+    {
+     "position": "EPAZ4mHTbxbfhziMcmf4GbR5HMnTeYW1jwbWKfiJQnyB",
+     "pool": "8AW7UaDsPZCshkAXVn2uGvLixZHZy9dHgKc43rVHnCPt",
+     "start": 1796223538,
+     "end": 1796230082,
+     "depositX": 0,
+     "depositY": 2.999999964,
+     "depositUsd": 216.57311113705867,
+     "feesUsd": 0.017536772182309177,
+     "lowerBinId": 2715,
+     "upperBinId": 2784,
+     "name": "DJT-SOL",
+     "binStep": 15,
+     "simFeesUsd": 0.48238573913187255,
+     "simFeesModelUsd": 0.48238573913187255,
+     "timeInRangePct": 44.14414414414414
+    }
+   ]
+  }
+ ],
+ "skipped": {
+  "top-up": 1,
+  "too-short": 2
+ },
+ "stats": {
+  "calibrated": {
+   "n": 2,
+   "medianAbsPctErr": 1339.9901131039749,
+   "biasPct": 1339.9901131039749,
+   "p25Pct": 684.6301895117379,
+   "p75Pct": 1995.3500366962116,
+   "within25": 0,
+   "within50": 0.5,
+   "totalRatio": 2.008045231583946,
+   "totalSimUsd": 1.2904730834749276,
+   "totalActualUsd": 0.6426514020588086
+  },
+  "model": {
+   "n": 2,
+   "medianAbsPctErr": 1333.0097018876897,
+   "biasPct": 1333.0097018876897,
+   "p25Pct": 674.1595726873101,
+   "p75Pct": 1991.8598310880693,
+   "within25": 0.5,
+   "within50": 0.5,
+   "totalRatio": 1.8722466583644755,
+   "totalSimUsd": 1.2032019399978493,
+   "totalActualUsd": 0.6426514020588086
+  },
+  "impliedSpreadBins": null
+ }
+}
