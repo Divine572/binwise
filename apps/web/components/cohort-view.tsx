@@ -33,19 +33,27 @@ export function CohortView({ params }: { params: Promise<{ address: string }> })
   const { address } = use(params);
   const sp = useSearchParams();
   const { payload, error: loadError } = usePoolPayload(address, "7");
-  const [spec, setSpec] = useState<Spec>(() => {
-    const c = controlsFromQuery(sp);
+  const specFromQuery = (q: URLSearchParams, base?: Spec): Spec => {
+    const c = controlsFromQuery(q);
     return {
       shape: c.shape,
-      rangePct: sp.has("range") ? c.rangePct : 10,
-      rb: sp.has("rb") ? c.rebalanceKind : "never",
+      rangePct: q.has("range") ? c.rangePct : 10,
+      rb: q.has("rb") ? c.rebalanceKind : "never",
       rbm: c.rebalanceMinutes,
-      sharePct: 5,
-      window: "2-6w",
-      limit: 16,
+      sharePct: base?.sharePct ?? 5,
+      window: base?.window ?? "2-6w",
+      limit: base?.limit ?? 16,
       depositUsd: c.depositUsd,
     };
-  });
+  };
+  const [spec, setSpec] = useState<Spec>(() => specFromQuery(new URLSearchParams(sp.toString())));
+  // A revisited page keeps its state; take the strategy from the address when it changes.
+  const qs = sp.toString();
+  const [appliedQs, setAppliedQs] = useState(qs);
+  if (qs !== appliedQs) {
+    setAppliedQs(qs);
+    if (qs) setSpec((prev) => specFromQuery(new URLSearchParams(qs), prev));
+  }
   const [state, setState] = useState<State | null>(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);

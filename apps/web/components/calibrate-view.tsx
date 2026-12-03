@@ -25,7 +25,12 @@ export function CalibrateView() {
   const router = useRouter();
   const { publicKey } = useWallet();
   const [input, setInput] = useState(sp.get("wallet") ?? "");
-  const [days, setDays] = useState<"7" | "14" | "30">("14");
+  const [days, setDays] = useState<"7" | "14" | "30">(() => {
+    const d = sp.get("days");
+    return d === "7" || d === "30" ? d : "14";
+  });
+  // The wallet of the report on screen (or running), so changing the window re-runs it.
+  const [ranWallet, setRanWallet] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
   const [status, setStatus] = useState<Status | null>(null);
   const [report, setReport] = useState<CalibrationReport | null>(null);
@@ -45,7 +50,8 @@ export function CalibrateView() {
       setError(null);
       setReport(null);
       setStatus({ stages: [], episodes: null, pools: [] });
-      router.replace(`/calibrate?wallet=${wallet}`, { scroll: false });
+      setRanWallet(wallet);
+      router.replace(`/calibrate?wallet=${wallet}&days=${d}`, { scroll: false });
       try {
         const r = await fetch(`/api/calibrate?wallet=${wallet}&days=${d}`, { signal: c.signal });
         if (!r.ok || !r.body) {
@@ -136,7 +142,10 @@ export function CalibrateView() {
           </button>
         ) : null}
         <div className="w-[250px]">
-          <Segmented ariaLabel="Look-back window" value={days} onChange={setDays} options={["7", "14", "30"].map((d) => ({ value: d as "7" | "14" | "30", label: `${d} days` }))} />
+          <Segmented ariaLabel="Look-back window" value={days} onChange={(d) => {
+              setDays(d);
+              if (ranWallet) run(ranWallet, d);
+            }} options={["7", "14", "30"].map((d) => ({ value: d as "7" | "14" | "30", label: `${d} days` }))} />
         </div>
         <button
           type="submit"

@@ -152,7 +152,7 @@ Yellow notes flag anything unusual about this pool's data, for example a gap bet
 
 ## Sharing a setup
 
-Your settings are kept in the page address (for example `?shape=curve&range=3&rb=never&days=14`). Copy the URL to share the exact backtest, or bookmark it.
+Your settings are kept in the page address and update as you change them (for example `?days=14&shape=curve&range=3&rb=never`). Copy the URL to share the exact backtest, or bookmark it. Opening a strategy from the grid always loads that strategy's settings, even if you had the backtest open with other settings.
 
 ## When something goes wrong
 

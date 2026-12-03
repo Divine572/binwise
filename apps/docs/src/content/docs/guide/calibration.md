@@ -15,7 +15,7 @@ The **Calibration** page (top navigation) measures how far to trust the backtest
 2. Choose how far back to look: **7, 14 or 30 days**.
 3. Press **Run report**.
 
-The page address keeps the wallet (`/calibrate?wallet=…`), so you can share a report. Opening that link runs it again.
+Changing the window after a report has run re-runs it for the new window. The page address keeps the wallet and window (`/calibrate?wallet=…&days=30`), so you can share a report; opening that link runs it again.
 
 A report takes from a few seconds to about a minute, depending on how many pools the wallet used. Progress shows each stage and each pool as it finishes.
 

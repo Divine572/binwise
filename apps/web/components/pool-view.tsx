@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { use, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import type { SimOptions } from "@binwise/engine";
 import { controlsFromQuery, controlsToQuery, LOAD_STEPS, periodFromQuery, toLiquidity, toStrategy, usePoolPayload, type Period } from "@/lib/pool-data";
 import { useSimulation } from "@/lib/use-simulation";
@@ -21,6 +21,28 @@ export function PoolView({ params }: { params: Promise<{ address: string }> }) {
   const [days, setDays] = useState<Period>(() => periodFromQuery(new URLSearchParams(sp.toString())));
   const [c, setC] = useState<Controls>(() => controlsFromQuery(new URLSearchParams(sp.toString())));
   const set = (patch: Partial<Controls>) => setC((prev) => ({ ...prev, ...patch }));
+  // Next keeps a visited page's state when you navigate back to it, so the initialisers above don't run
+  // again. When the address changes to settings this page didn't write itself (a grid row's "Open", a
+  // shared link), apply them. Our own writes (below) are remembered so they never bounce back.
+  const qs = sp.toString();
+  const [seenQs, setSeenQs] = useState(qs);
+  const [writtenQs, setWrittenQs] = useState<string | null>(null);
+  if (qs !== seenQs) {
+    setSeenQs(qs);
+    if (qs && qs !== writtenQs) {
+      const q = new URLSearchParams(qs);
+      setC(controlsFromQuery(q));
+      setDays(periodFromQuery(q));
+    }
+  }
+  // Keep the address in step with the controls, so a copied link reproduces this exact backtest and a
+  // later "Open" of the same grid row is seen as a change.
+  useEffect(() => {
+    const next = `days=${days}&${controlsToQuery(c)}`;
+    if (next === window.location.search.slice(1)) return;
+    setWrittenQs(next);
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}?${next}`);
+  }, [c, days]);
   const { payload, error: loadError, loading, step } = usePoolPayload(address, days);
 
   const strategy = useMemo(() => toStrategy(c), [c]);
