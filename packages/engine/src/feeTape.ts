@@ -8,10 +8,10 @@
  * total. The intra-day pattern (higher fees in volatile moments) comes from the model; the level comes
  * from the data. Days without a target keep their mechanistic rates.
  */
-import { binIdFromPrice } from "./dlmm.js";
-import { FEE_PRECISION, newVolatilityState, totalFeeRate, updateReferences, updateVolatilityAccumulator } from "./fees.js";
-import { binPath, waypointOrder, type PathAssumption } from "./path.js";
-import type { Candle, PoolConfig } from "./types.js";
+import { binIdFromPrice } from "./dlmm";
+import { FEE_PRECISION, newVolatilityState, totalFeeRate, updateReferences, updateVolatilityAccumulator } from "./fees";
+import { binPath, waypointOrder, type PathAssumption } from "./path";
+import type { Candle, PoolConfig } from "./types";
 
 /** Reported real fee rate for one UTC day: (LP fees + protocol fees) / volume. */
 export type DailyFeeTarget = { day: number; totalFeeRate: number };

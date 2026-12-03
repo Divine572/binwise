@@ -1,6 +1,6 @@
-import { simulate } from "./simulate.js";
-import type { Shape } from "./shapes.js";
-import type { Candle, PoolConfig, Rebalance, SimOptions, SimResult, Strategy } from "./types.js";
+import { simulate } from "./simulate";
+import type { Shape } from "./shapes";
+import type { Candle, PoolConfig, Rebalance, SimOptions, SimResult, Strategy } from "./types";
 
 export type GridSpec = {
   shapes: Shape[];

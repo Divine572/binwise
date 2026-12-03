@@ -1,7 +1,7 @@
-import type { DailyFeeTarget } from "./feeTape.js";
-import type { FeeParams } from "./fees.js";
-import type { PathAssumption } from "./path.js";
-import type { Shape } from "./shapes.js";
+import type { DailyFeeTarget } from "./feeTape";
+import type { FeeParams } from "./fees";
+import type { PathAssumption } from "./path";
+import type { Shape } from "./shapes";
 
 /** One OHLCV candle. Prices are pool prices: token Y per token X (per whole token, decimals applied). */
 export type Candle = {

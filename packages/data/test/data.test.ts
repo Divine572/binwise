@@ -11,7 +11,7 @@ import {
   parsePool,
   RateLimiter,
   type OhlcvRow,
-} from "../src/index.js";
+} from "../src/index";
 
 const samples = join(__dirname, "..", "fixtures", "samples");
 const load = async (f: string) => JSON.parse(await readFile(join(samples, f), "utf8"));

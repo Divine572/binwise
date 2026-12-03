@@ -1,6 +1,6 @@
-import { binIdFromPrice, binPrice, fractionWithinBin, rangeToBins } from "./dlmm.js";
-import { buildFeeTape } from "./feeTape.js";
-import { shapeWeights } from "./shapes.js";
+import { binIdFromPrice, binPrice, fractionWithinBin, rangeToBins } from "./dlmm";
+import { buildFeeTape } from "./feeTape";
+import { shapeWeights } from "./shapes";
 import type {
   Candle,
   Epoch,
@@ -11,7 +11,7 @@ import type {
   SimOptions,
   SimResult,
   Strategy,
-} from "./types.js";
+} from "./types";
 
 /** Position liquidity per bin. liq[i] is the liquidity (token Y value at the bin's own price) of bin minBin + i. */
 type Position = { minBin: number; maxBin: number; centerBin: number; liq: Float64Array };

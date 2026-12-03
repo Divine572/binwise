@@ -12,7 +12,7 @@ import {
   updateVolatilityAccumulator,
   variableFeeRate,
   type FeeParams,
-} from "../src/index.js";
+} from "../src/index";
 
 // Reference values produced by running @meteora-ag/dlmm 1.9.14 (getBaseFee, getVariableFee, getTotalFee,
 // getPriceOfBinByBinId) directly on these inputs.

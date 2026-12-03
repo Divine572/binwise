@@ -14,7 +14,7 @@
  *   then for each bin the swap touches:
  *       volatilityAccumulator = min(volatilityReference + |indexReference - activeId| * 10_000, maxVolatilityAccumulator)
  */
-import { BASIS_POINT_MAX } from "./dlmm.js";
+import { BASIS_POINT_MAX } from "./dlmm";
 
 export const FEE_PRECISION = 1_000_000_000;
 export const MAX_FEE_RATE = 100_000_000;

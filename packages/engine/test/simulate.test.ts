@@ -12,7 +12,7 @@ import {
   type FeeParams,
   type PoolConfig,
   type Strategy,
-} from "../src/index.js";
+} from "../src/index";
 
 const fee: FeeParams = {
   binStep: 10,

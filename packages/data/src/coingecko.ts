@@ -11,13 +11,14 @@
  *  - GET .../pools/{addr}/trades/range?from&to&per_page<=300 with meta.next_cursor; 30-day window max.
  *  - GET /onchain/pools/megafilter?networks=solana&dexes=meteora: 20 per page, includes dead pools.
  */
-import { FileCache } from "./cache.js";
-import { fetchJson, RateLimiter, type CallStats } from "./http.js";
+import { FileCache } from "./cache";
+import { fetchJson, RateLimiter, type CallStats } from "./http";
 
 export const CG_BASE_URL = "https://pro-api.coingecko.com/api/v3";
 export const MINUTE_PAGE = 1000; // candles per OHLCV call
 const MIN = 60;
 const HOUR = 3600;
+const PAGE_CONCURRENCY = 12;
 
 /** [timestamp, open, high, low, close, volume] */
 export type OhlcvRow = [number, number, number, number, number, number];
@@ -100,6 +101,53 @@ export class CoingeckoClient {
     return parsePool(j.data, j.included);
   }
 
+  /**
+   * Token logo URLs by mint, via /onchain/networks/solana/tokens/multi (30 per call). Each mint is
+   * cached on its own for a day, so fixtures can carry logos for the offline demo. Unknown -> null.
+   */
+  async tokenImages(mints: string[]): Promise<Record<string, string | null>> {
+    const DAY = 24 * 60 * 60_000;
+    const key = (m: string) => `token-image/${m}`;
+    const out: Record<string, string | null> = {};
+    const missing: string[] = [];
+    for (const m of [...new Set(mints)].filter(Boolean)) {
+      const hit = await this.o.cache.get<string | null>("cg", key(m), DAY);
+      if (hit !== undefined) {
+        this.stats.cacheHits++;
+        out[m] = hit;
+      } else missing.push(m);
+    }
+    if (missing.length && this.o.apiKey) {
+      for (let i = 0; i < missing.length; i += 30) {
+        const chunk = missing.slice(i, i + 30);
+        const path = `/onchain/networks/solana/tokens/multi/${chunk.join(",")}`;
+        try {
+          const j = await fetchJson<any>(this.base + path, {
+            headers: { "x-cg-pro-api-key": this.o.apiKey },
+            limiter: this.limiter,
+            stats: this.stats,
+            redactedUrl: path,
+            ...(this.o.fetchImpl ? { fetchImpl: this.o.fetchImpl } : {}),
+          });
+          const found = new Map<string, string | null>();
+          for (const d of j?.data ?? []) {
+            const url = d?.attributes?.image_url;
+            found.set(d?.attributes?.address, typeof url === "string" && url.startsWith("https://") ? url : null);
+          }
+          for (const m of chunk) {
+            const v = found.get(m) ?? null;
+            out[m] = v;
+            await this.o.cache.set("cg", key(m), v, false);
+          }
+        } catch {
+          for (const m of chunk) out[m] = null;
+        }
+      }
+    }
+    for (const m of missing) out[m] ??= null;
+    return out;
+  }
+
   async searchPools(query: string): Promise<CgPool[]> {
     const q = encodeURIComponent(query);
     const j = await this.get<any>(`/onchain/search/pools?query=${q}&network=solana&include=base_token,quote_token`, 10 * 60_000);
@@ -165,11 +213,17 @@ export class CoingeckoClient {
     const last = Math.ceil(to / step);
     const byT = new Map<number, OhlcvRow>();
     const total = last - first + 1;
-    for (let k = last; k >= first; k--) {
-      const rows = await this.ohlcvPage(address, timeframe, k * step, currency, token);
-      for (const r of rows) if (r[0] >= from && r[0] < to) byT.set(r[0], r);
-      onPage?.(last - k + 1, total);
-      if (rows.length === 0) break; // before the pool's tracking start
+    let done = 0;
+    // Newest first, in parallel batches (the rate limiter still applies). Stop after a batch that reached
+    // the pool's tracking start (an empty page).
+    for (let hi = last; hi >= first; hi -= PAGE_CONCURRENCY) {
+      const ks: number[] = [];
+      for (let k = hi; k > hi - PAGE_CONCURRENCY && k >= first; k--) ks.push(k);
+      const pages = await Promise.all(ks.map((k) => this.ohlcvPage(address, timeframe, k * step, currency, token)));
+      for (const rows of pages) for (const r of rows) if (r[0] >= from && r[0] < to) byT.set(r[0], r);
+      done += ks.length;
+      onPage?.(done, total);
+      if (pages.some((rows) => rows.length === 0)) break;
     }
     return [...byT.values()].sort((a, b) => a[0] - b[0]);
   }

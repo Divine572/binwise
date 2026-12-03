@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/*
+ * Binwise design tokens. Dark-only product. Chart colors are validated (dataviz validator, dark mode,
+ * surfaces #0b0f16 and #111722): series 1-3 pass all-pairs; gain/loss pair passes adjacent.
+ */
+:root {
+  color-scheme: dark;
+  /* Graphite neutrals (no navy cast), one blue that leads every mark. */
+  --bg: #0c0e11;
+  --surface-1: #121519;
+  --surface-2: #171b20;
+  --surface-3: #1f242a;
+  --border: #22272e;
+  --border-strong: #313740;
+  --text-primary: #eceef1;
+  --text-secondary: #a0a7b1;
+  --text-tertiary: #78808b;
+  --accent: #79b0f5;
+  --accent-strong: #338ced;
+
+  /* data roles */
+  --series-1: #338ced; /* strategy */
+  --series-2: #e76624; /* HODL */
+  --series-3: #00a888; /* 100% quote */
+  --gain: #338ced;
+  --loss: #eb6263;
+  --price-path: #f3f5f9;
+
+  /* status (reserved) */
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-critical: #dc3c3d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-ink-3: var(--text-tertiary);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-s1: var(--series-1);
+  --color-s2: var(--series-2);
+  --color-s3: var(--series-3);
+  --color-good: var(--status-good);
+  --color-warning: var(--status-warning);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-inter-tight);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent-strong) 40%, transparent);
+}
+
+/* range input */
+input[type="range"].slider {
+  appearance: none;
+  height: 4px;
+  border-radius: 1px;
+  background: linear-gradient(
+    to right,
+    var(--accent-strong) 0%,
+    var(--accent-strong) var(--fill, 50%),
+    var(--surface-3) var(--fill, 50%),
+    var(--surface-3) 100%
+  );
+  outline: none;
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--text-primary);
+  border: 0;
+  box-shadow: 0 0 0 1px var(--bg), 0 0 0 3px color-mix(in oklab, var(--accent-strong) 0%, transparent);
+  cursor: grab;
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 12px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--text-primary);
+  border: 0;
+  cursor: grab;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 3px;
+}
+
+.font-display {
+  font-family: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+input[type="range"].slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 1px var(--bg), 0 0 0 3px var(--accent-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

@@ -2,8 +2,8 @@
  * Meteora DLMM public REST API client (https://dlmm.datapi.meteora.ag, OpenAPI at /api-docs/openapi.json).
  * No key. Documented limit 30 req/s; we stay at 20.
  */
-import { FileCache } from "./cache.js";
-import { fetchJson, RateLimiter, type CallStats } from "./http.js";
+import { FileCache } from "./cache";
+import { fetchJson, RateLimiter, type CallStats } from "./http";
 
 export const METEORA_BASE_URL = "https://dlmm.datapi.meteora.ag";
 
@@ -100,6 +100,23 @@ export class MeteoraClient {
   /** Throws HttpError 404 when the address is not a DLMM pool. */
   getPool(address: string): Promise<MeteoraPool> {
     return this.get(`/pools/${address}`, 5 * 60_000);
+  }
+
+  /** Pools sorted by a metric, e.g. "volume_24h:desc", with an optional filter like "tvl>=100000". */
+  async listPools(sortBy: string, filterBy?: string, pageSize = 20): Promise<MeteoraPool[]> {
+    const qs = new URLSearchParams({ page: "1", page_size: String(pageSize), sort_by: sortBy });
+    if (filterBy) qs.set("filter_by", filterBy);
+    const j = await this.get<{ data: MeteoraPool[] }>(`/pools?${qs}`, 5 * 60_000);
+    return j.data;
+  }
+
+  /** Every pool of one token pair (either orientation), largest TVL first. */
+  async pairPools(mintA: string, mintB: string, minTvl = 0, pageSize = 100): Promise<MeteoraPool[]> {
+    const both = `[${mintA}|${mintB}]`;
+    const filter = `token_x=${both} && token_y=${both} && is_blacklisted=false` + (minTvl > 0 ? ` && tvl>=${minTvl}` : "");
+    const qs = new URLSearchParams({ page: "1", page_size: String(pageSize), sort_by: "tvl:desc", filter_by: filter });
+    const j = await this.get<{ data: MeteoraPool[] }>(`/pools?${qs}`, 5 * 60_000);
+    return j.data;
   }
 
   async searchPools(query: string, pageSize = 20): Promise<MeteoraPool[]> {

@@ -1,6 +1,6 @@
 import { feeParamsFromApi, type Candle, type DailyFeeTarget, type PoolConfig } from "@binwise/engine";
-import type { CgPool, CoingeckoClient, OhlcvRow } from "./coingecko.js";
-import type { MeteoraClient, MeteoraPool } from "./meteora.js";
+import type { CgPool, CoingeckoClient, OhlcvRow } from "./coingecko";
+import type { MeteoraClient, MeteoraPool } from "./meteora";
 
 export type Orientation = { token: string; flipped: boolean };
 
@@ -143,12 +143,12 @@ export async function loadBacktestInput(
     .filter((d) => d.volume > 0)
     .map((d) => ({ day: d.timestamp, totalFeeRate: (d.fees + d.protocol_fees) / d.volume }));
 
-  onProgress?.("Fetching minute candles");
-  const minute = await cg.candles(address, "minute", from, to, "token", ori.token, (d, t) =>
-    onProgress?.(`Minute candles: page ${d}/${t}`),
-  );
-  onProgress?.("Fetching hourly USD prices");
-  const hour = await cg.candles(address, "hour", Math.floor(from / 3600) * 3600, to, "usd", ori.token);
+  onProgress?.("Fetching minute candles and hourly USD prices");
+  // Coingecko OHLCV pages take several seconds each, so both series are fetched at the same time.
+  const [minute, hour] = await Promise.all([
+    cg.candles(address, "minute", from, to, "token", ori.token, (d, t) => onProgress?.(`Minute candles: page ${d}/${t}`)),
+    cg.candles(address, "hour", Math.floor(from / 3600) * 3600, to, "usd", ori.token),
+  ]);
   const raw = buildCandles(minute, hour);
   if (raw.length === 0) throw new Error("No candles in the requested range (pool may not have been tracked yet).");
   const scaled = scaleVolumeToDaily(raw, daily, from, to);
@@ -166,10 +166,15 @@ export async function loadBacktestInput(
   const last = candles[candles.length - 1]!;
   if (nowS - last.t < 6 * 3600) {
     const gap = priceGap(last.c, mPool.current_price);
-    if (gap > 0.05) {
+    // A flipped series is off by price^2 and a decimals slip by powers of ten, so 25% still catches
+    // both while tolerating the lag between Coingecko's last candle and Meteora's live bin on volatile pairs.
+    if (gap > 0.25) {
       throw new Error(
         `Price orientation check failed: Coingecko ${last.c} vs Meteora ${mPool.current_price} (${(gap * 100).toFixed(1)}% apart)`,
       );
+    }
+    if (gap > 0.05) {
+      warnings.push(`Latest Coingecko close is ${(gap * 100).toFixed(1)}% from Meteora's live price; usual on a fast-moving pair.`);
     }
   } else {
     warnings.push("Range ends more than 6h ago, so the live price orientation check was skipped; base/quote mints were matched instead.");

@@ -1,4 +1,4 @@
-import { baseFactorFromPct, type FeeParams } from "./fees.js";
+import { baseFactorFromPct, type FeeParams } from "./fees";
 
 type VarPreset = { variableFeeControl: number; maxVolatilityAccumulator: number; filterPeriod: number; decayPeriod: number; reductionFactor: number };
 
