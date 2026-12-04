@@ -4,6 +4,7 @@ import { WalletReadyState } from "@solana/wallet-adapter-base";
 import { useWallet } from "@solana/wallet-adapter-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { shortAddress } from "@/lib/format";
 
 /** Opens the wallet picker from anywhere (e.g. the open-position flow). */
@@ -104,8 +105,10 @@ export function WalletButton() {
       >
         {connecting ? "Connecting…" : "Connect wallet"}
       </button>
-      {picker ? (
-        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="Connect a wallet" onClick={() => setPicker(false)}>
+      {/* Portalled to <body>: the sticky header is its own stacking context, so a modal inside it
+          would sit under the open-position dialog that asks for a wallet. */}
+      {picker ? createPortal(
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="Connect a wallet" onClick={() => setPicker(false)}>
           <div className="w-full max-w-[380px] rounded-md border border-line-strong bg-surface-1" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center border-b border-line px-4 py-3">
               <h2 className="text-[15px] font-semibold">Connect a wallet</h2>
@@ -155,7 +158,8 @@ export function WalletButton() {
               Binwise only reads your address, and asks for a signature when you open a position. You can also calibrate any wallet by pasting its address.
             </p>
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );
